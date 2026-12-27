@@ -1,0 +1,65 @@
+/* malsookism design tokens v1.0 — source of truth: DESIGN_SYSTEM.md */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* color */
+  --acid: #C8F31D;
+  --paper: #F2EFE6;
+  --ink: #0B0B0B;
+  --signal: #E63A2E;
+  --electric: #2B3BFF;
+  --glitch-magenta: #FF2EA6;
+  --glitch-cyan: #19E3FF;
+  --muted: #6E6A5E;
+  --line: #0B0B0B;
+  --on-acid: #0B0B0B;
+  --on-paper: #0B0B0B;
+  --on-ink: #F2EFE6;
+  --on-signal: #F2EFE6;
+  --on-electric: #F2EFE6;
+
+  /* typography */
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --text-label: 12px;
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-subhead: 20px;
+  --text-section: 32px;
+  --text-h1: 56px;
+  --text-hero: 96px;
+  --leading-display: 0.9;
+  --leading-body: 1.5;
+
+  /* spacing (4px base) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px;
+  --container: 1200px;
+
+  /* shape & elevation: square corners, hard shadows */
+  --radius: 0px;
+  --border: 2px solid var(--line);
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-sm: 4px 4px 0 var(--ink);
+
+  /* motion */
+  --motion-snap: 120ms;
+  --motion-standard: 240ms;
+  --motion-entrance: 400ms;
+  --ease-out: cubic-bezier(.2,.9,.2,1);
+}
+
+[data-theme="dark"] {
+  --paper: #0B0B0B;
+  --ink: #F2EFE6;
+  --line: #F2EFE6;
+  --signal: #FF5747;
+  --electric: #5A6BFF;
+  --muted: #A39E8F;
+  --on-paper: #F2EFE6;
+  --on-ink: #0B0B0B;
+  --shadow-hard: 6px 6px 0 var(--acid);
+  --shadow-hard-sm: 4px 4px 0 var(--acid);
+}

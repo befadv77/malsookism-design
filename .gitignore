@@ -1,0 +1,30 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+*secret*
+credentials*
+
+# Blender
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# Node / build output
+node_modules/
+dist/
+build/
+
+# Local exports & scratch (renders are published to IG/Threads, not git)
+exports/
+renders/
+*.log
