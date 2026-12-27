@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>malsookism Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --acid:#C8F31D; --paper:#F2EFE6; --ink:#0B0B0B; --signal:#E63A2E;
+    --electric:#2B3BFF; --magenta:#FF2EA6; --cyan:#19E3FF; --muted:#6E6A5E;
+    --bg:var(--paper); --surface:#FBF9F1; --text:var(--ink); --line:var(--ink);
+    --shadow:var(--ink); --muted-on-bg:var(--muted);
+    --font-display:'Anton','Arial Narrow',Impact,sans-serif;
+    --font-body:'Space Grotesk',Inter,system-ui,sans-serif;
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,monospace;
+    --ease:cubic-bezier(.2,.9,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0B0B0B; --surface:#141410; --text:#F2EFE6; --line:#F2EFE6;
+      --shadow:var(--acid); --muted-on-bg:#A39E8F;
+      --signal:#FF5747; --electric:#5A6BFF;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--font-body); font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ink);color:var(--acid)}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--electric);outline-offset:2px}
+  .mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  @media(min-width:768px){.wrap{padding:0 48px}}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--acid);color:#0B0B0B;border-bottom:2px solid #0B0B0B;overflow:hidden;position:relative}
+  .hero-inner{max-width:1200px;margin:0 auto;padding:28px 24px 0;position:relative}
+  @media(min-width:768px){.hero-inner{padding:40px 48px 0}}
+  .hero-top{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:2px solid #0B0B0B;padding:6px 10px;background:var(--acid);min-height:36px}
+  .badge .sq{width:10px;height:10px;background:#0B0B0B;flex:none}
+  .wordmark{
+    font-family:var(--font-display);text-transform:uppercase;line-height:.9;letter-spacing:-.01em;
+    font-size:clamp(56px,15.2vw,218px);white-space:nowrap;margin:18px 0 0 -1.4vw;
+  }
+  .hero-bottom{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;padding:26px 0 34px}
+  .tagline{font-family:var(--font-display);text-transform:uppercase;line-height:.95;font-size:clamp(30px,5.4vw,56px);margin:0;max-width:12ch}
+  .hero-meta{font-size:12px;font-weight:700;line-height:1.9;text-align:left}
+  @media(min-width:768px){.hero-meta{text-align:right}}
+  .hero .glyph{position:absolute;font-family:var(--font-display);line-height:1;user-select:none}
+  .g-plus{right:4%;bottom:150px;font-size:56px}
+  .g-lt{right:42%;bottom:52px;font-size:40px}
+  @media(max-width:640px){.g-plus,.g-lt{display:none}.hero-top{font-size:11px}}
+  .barcode{display:block}
+  .hero-barcode{width:168px;height:38px;color:#0B0B0B}
+  .barcode-digits{font-size:11px;font-weight:700;letter-spacing:.35em;margin-top:2px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:0 4px;align-items:center}
+  @media(min-width:768px){.nav-inner{padding:0 48px}}
+  .nav a{
+    color:var(--text);text-decoration:none;font-family:var(--font-mono);font-size:12px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em;padding:0 10px;min-height:48px;display:inline-flex;align-items:center;
+  }
+  .nav a:hover{background:var(--acid);color:#0B0B0B}
+  .nav .mark{font-family:var(--font-display);font-size:20px;letter-spacing:0;padding-left:0;margin-right:8px}
+  .nav .mark:hover{background:none;color:var(--text)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0 8px;scroll-margin-top:56px}
+  @media(max-width:760px){section{scroll-margin-top:104px}}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;border-top:2px solid var(--line);padding-top:20px;margin-bottom:28px}
+  .sec-num{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--acid);color:#0B0B0B;border:2px solid var(--line);padding:3px 8px}
+  .sec-title{font-family:var(--font-display);text-transform:uppercase;line-height:.9;font-size:clamp(36px,6vw,56px);margin:0}
+  .sec-note{margin:0 0 0 auto;max-width:38ch;color:var(--muted-on-bg);font-size:14px}
+  @media(max-width:760px){.sec-note{margin-left:0}}
+
+  /* ---------- PALETTE ---------- */
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .swatch{
+    text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--text);
+    padding:0;box-shadow:6px 6px 0 var(--shadow);min-height:44px;width:100%;
+    transition:transform 120ms var(--ease),box-shadow 120ms var(--ease);
+  }
+  .swatch:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shadow)}
+  .swatch:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+  .sw-field{height:112px;border-bottom:2px solid var(--line);position:relative}
+  .sw-field .copy-hint{
+    position:absolute;right:8px;top:8px;font-family:var(--font-mono);font-size:10px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;padding:2px 6px;background:inherit;
+  }
+  .sw-body{padding:14px 16px 16px}
+  .sw-name{font-family:var(--font-display);text-transform:uppercase;font-size:24px;line-height:1}
+  .sw-hex{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.08em;margin:6px 0}
+  .sw-role{font-size:14px;color:var(--muted-on-bg);margin:0}
+  .ratio{margin-top:28px;border:2px solid var(--line);display:flex;height:44px;overflow:hidden}
+  .ratio div{display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;min-width:0;overflow:hidden;white-space:nowrap}
+  .ratio-note{font-size:12px;color:var(--muted-on-bg);margin-top:8px}
+  .copy-status{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-height:20px;margin-top:14px}
+
+  /* ---------- TYPE ---------- */
+  .type-grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:900px){.type-grid{grid-template-columns:1.5fr 1fr}}
+  .panel{border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow);padding:24px;overflow:hidden}
+  .panel .label{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-on-bg);margin:0 0 14px}
+  .spec-display{font-family:var(--font-display);text-transform:uppercase;line-height:.9;font-size:clamp(72px,13vw,148px);margin:0;white-space:nowrap}
+  .spec-display .acid-word{background:var(--acid);color:#0B0B0B;padding:0 .06em}
+  .spec-body{font-size:20px;line-height:1.5;margin:0;max-width:34ch}
+  .spec-mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;font-size:14px;line-height:2.1;margin:0}
+  .ramp{margin-top:20px;border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+  .ramp-row{display:flex;align-items:baseline;gap:20px;padding:12px 24px;border-bottom:2px solid var(--line);overflow:hidden}
+  .ramp-row:last-child{border-bottom:0}
+  .ramp-size{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;width:76px;flex:none;color:var(--muted-on-bg)}
+  .ramp-text{font-family:var(--font-display);text-transform:uppercase;line-height:.95;white-space:nowrap}
+
+  /* ---------- POSTER ---------- */
+  .poster-layout{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+  @media(min-width:900px){.poster-layout{grid-template-columns:minmax(0,520px) 1fr}}
+  .poster{
+    position:relative;aspect-ratio:4/5;border:2px solid var(--line);overflow:hidden;
+    box-shadow:10px 10px 0 var(--shadow);container-type:inline-size;background:var(--paper);color:#0B0B0B;
+  }
+  .poster .field-top{position:absolute;inset:0 0 50% 0;background:var(--acid)}
+  .poster .seam{position:absolute;left:0;right:0;top:50%;height:2px;background:#0B0B0B}
+  .poster .p-eyebrow{
+    position:absolute;top:5.5%;left:6%;right:6%;display:flex;justify-content:space-between;gap:12px;
+    font-family:var(--font-mono);font-size:3.1cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .poster .p-word{
+    position:absolute;top:11%;left:50%;transform:translateX(-50%);z-index:3;
+    font-family:var(--font-display);text-transform:uppercase;line-height:.9;letter-spacing:-.01em;
+    font-size:21cqw;white-space:nowrap;margin:0;
+  }
+  .poster .p-figure{position:absolute;left:50%;top:29%;transform:translateX(-50%);width:58%;z-index:2}
+  .poster .p-glyph{position:absolute;font-family:var(--font-display);line-height:1;z-index:1;user-select:none}
+  .poster .p-small{
+    position:absolute;bottom:4.5%;font-family:var(--font-mono);font-size:2.5cqw;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;line-height:1.7;z-index:3;
+  }
+  .poster .p-small.left{left:6%}
+  .poster .p-small.right{right:6%;text-align:right}
+  .poster .safe{
+    position:absolute;inset:5.9%;border:2px dashed var(--electric);z-index:4;pointer-events:none;display:none;
+  }
+  .poster.show-safe .safe{display:block}
+  .poster .safe span{
+    position:absolute;top:-2px;left:-2px;background:var(--electric);color:#F2EFE6;
+    font-family:var(--font-mono);font-size:2.4cqw;font-weight:700;letter-spacing:.08em;padding:2px 6px;text-transform:uppercase;
+  }
+  .spec-list{list-style:none;margin:0 0 28px;padding:0;border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+  .spec-list li{display:flex;gap:16px;padding:12px 18px;border-bottom:2px solid var(--line);font-size:14px;align-items:baseline}
+  .spec-list li:last-child{border-bottom:0}
+  .spec-list .k{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;width:128px;flex:none}
+  .controls{border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow);padding:22px}
+  .controls h3{font-family:var(--font-display);text-transform:uppercase;font-size:26px;line-height:1;margin:0 0 18px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .field input{
+    width:100%;min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--text);
+    padding:10px 12px;font-size:16px;border-radius:0;
+  }
+  .field input:focus{outline:3px solid var(--electric);outline-offset:2px}
+  .slot-row{display:flex;flex-wrap:wrap;gap:12px}
+
+
+  /* poster v2: topic-branded, layouts, accents, generated terms */
+  .poster .p-index{
+    position:absolute;right:3%;top:15%;z-index:1;font-family:var(--font-display);
+    font-size:36cqw;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(11,11,11,.30);user-select:none;
+  }
+  .poster .p-side{
+    position:absolute;left:2.4%;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
+    font-family:var(--font-mono);font-size:2.3cqw;font-weight:700;letter-spacing:.18em;text-transform:uppercase;z-index:3;white-space:nowrap;
+  }
+  .poster .crop{position:absolute;width:5cqw;height:5cqw;z-index:5;pointer-events:none}
+  .poster .crop.tl{top:2.4%;left:2.4%;border-top:2px solid #0B0B0B;border-left:2px solid #0B0B0B}
+  .poster .crop.tr{top:2.4%;right:2.4%;border-top:2px solid #0B0B0B;border-right:2px solid #0B0B0B}
+  .poster .crop.bl{bottom:2.4%;left:2.4%;border-bottom:2px solid #0B0B0B;border-left:2px solid #0B0B0B}
+  .poster .crop.br{bottom:2.4%;right:2.4%;border-bottom:2px solid #0B0B0B;border-right:2px solid #0B0B0B}
+  .poster .p-barcode{position:absolute;bottom:0;left:0;width:100%;height:3.2cqw;color:#0B0B0B;z-index:3;background:var(--paper);border-top:2px solid #0B0B0B}
+  .poster[data-layout="acid"] .p-barcode{background:var(--acid)}
+  .poster .p-small{bottom:7%}
+  .poster .crop.bl,.poster .crop.br{bottom:5%}
+  .poster .fig-accent{fill:#E63A2E}
+  .poster .fig-legs{fill:#2B3BFF}
+  .poster[data-accent="electric"] .fig-accent{fill:#2B3BFF}
+  .poster[data-accent="electric"] .fig-legs{fill:#E63A2E}
+  .poster[data-accent="magenta"] .fig-accent{fill:#FF2EA6}
+  .poster[data-accent="magenta"] .fig-legs{fill:#0B0B0B}
+  .poster[data-layout="acid"]{background:var(--acid)}
+  .poster[data-layout="acid"] .field-top{inset:0}
+  .poster[data-layout="acid"] .seam{display:none}
+  .poster[data-layout="ink"] .field-top{background:#0B0B0B}
+  .poster[data-layout="ink"] .p-word{color:var(--acid)}
+  .poster[data-layout="ink"] .p-eyebrow{color:#F2EFE6}
+  .poster[data-layout="ink"] .p-index{-webkit-text-stroke-color:rgba(200,243,29,.45)}
+  .poster[data-layout="ink"] .crop.tl,.poster[data-layout="ink"] .crop.tr{border-color:#F2EFE6}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{
+    min-height:44px;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--text);
+    font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .chip:hover{background:var(--acid);color:#0B0B0B}
+  .seg-row{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-small{min-height:44px;padding:8px 14px;font-size:14px}
+  .terms{list-style:none;margin:20px 0 0;padding:0;border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+  .terms li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:2px solid var(--line)}
+  .terms li:last-child{border-bottom:0}
+  .terms .k{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;width:104px;flex:none;color:var(--muted-on-bg)}
+  .terms .v{font-weight:700;font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere}
+  .terms .copy-term{
+    flex:none;min-height:44px;padding:6px 10px;border:2px solid var(--line);background:var(--bg);color:var(--text);
+    font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .terms .copy-term:hover{background:var(--acid);color:#0B0B0B}
+  .terms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+  .terms-head h3{font-family:var(--font-display);text-transform:uppercase;font-size:26px;line-height:1;margin:0}
+
+
+  /* carousel v3: threads/insta slides, one job per slide */
+  .carousel-viewport{overflow:hidden;border:2px solid var(--line);box-shadow:10px 10px 0 var(--shadow);background:var(--paper)}
+  .carousel-track{display:flex;transition:transform 320ms var(--ease)}
+  .slide{flex:0 0 100%;aspect-ratio:4/5;position:relative;overflow:hidden;container-type:inline-size;background:var(--paper);color:#0B0B0B}
+  .slide.poster{border:0;box-shadow:none}
+  .slide .s-eyebrow{position:absolute;top:5.5%;left:6%;right:6%;display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:3.1cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;z-index:3}
+  .slide .s-foot{position:absolute;left:6%;right:6%;bottom:5.5%;display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:2.6cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;z-index:3}
+  .slide .s-index{position:absolute;right:2%;bottom:8%;font-family:var(--font-display);font-size:34cqw;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(11,11,11,.25);z-index:0;user-select:none}
+  .slide-idea{background:#0B0B0B;color:#F2EFE6}
+  .slide-idea .s-index{-webkit-text-stroke-color:rgba(200,243,29,.4)}
+  .slide-idea .idea-hook{position:absolute;left:6%;right:8%;top:17%;font-family:var(--font-display);text-transform:uppercase;line-height:.94;font-size:15.5cqw;margin:0;color:var(--acid);z-index:2}
+  .slide-idea .idea-sub{position:absolute;left:6%;right:18%;top:64%;font-size:4.4cqw;line-height:1.45;margin:0;z-index:2}
+  .slide-detail .detail-fig{position:absolute;right:-24%;top:14%;width:88%;z-index:1}
+  .slide-detail .detail-fig svg{width:100%;height:auto;display:block}
+  .callouts{position:absolute;left:6%;top:16%;z-index:2;list-style:none;margin:0;padding:0;max-width:58%}
+  .callouts li{margin-bottom:5.5cqw}
+  .callouts .n{display:inline-block;background:#0B0B0B;color:var(--acid);font-family:var(--font-mono);font-size:2.8cqw;font-weight:700;padding:1cqw 2cqw;margin-bottom:1.4cqw}
+  .callouts .t{display:block;font-family:var(--font-display);text-transform:uppercase;font-size:6.2cqw;line-height:.95}
+  .callouts .d{display:block;font-size:3.4cqw;line-height:1.4;margin-top:1cqw;color:#3d3a31}
+  .slide-process{background:var(--acid)}
+  .slide-process .proc-title{position:absolute;left:6%;top:12%;font-family:var(--font-display);text-transform:uppercase;font-size:13cqw;line-height:.92;margin:0;z-index:2}
+  .steps{position:absolute;left:6%;right:6%;top:38%;list-style:none;margin:0;padding:0;z-index:2}
+  .steps li{display:flex;gap:4cqw;align-items:baseline;border-top:2px solid #0B0B0B;padding:3.2cqw 0}
+  .steps .n{font-family:var(--font-mono);font-weight:700;font-size:3.4cqw}
+  .steps .t{font-family:var(--font-display);text-transform:uppercase;font-size:6.4cqw;line-height:1}
+  .steps .d{margin-left:auto;text-align:right;font-family:var(--font-mono);font-size:2.7cqw;font-weight:700;letter-spacing:.06em;text-transform:uppercase;max-width:38%}
+  .slide-credits .cred-mark{position:absolute;left:6%;top:13%;font-family:var(--font-display);text-transform:uppercase;font-size:26cqw;line-height:.9;margin:0}
+  .slide-credits .cred-code{position:absolute;left:6%;top:40%;font-family:var(--font-mono);font-weight:700;font-size:4.2cqw;letter-spacing:.08em;text-transform:uppercase;background:var(--acid);border:2px solid #0B0B0B;padding:1.6cqw 3cqw}
+  .slide-credits .cred-body{position:absolute;left:6%;right:10%;top:54%;font-size:4.3cqw;line-height:1.5;margin:0}
+  .slide-credits .cred-tags{position:absolute;left:6%;right:6%;bottom:13%;font-family:var(--font-mono);font-size:3.1cqw;font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+  .slide-credits .p-barcode{position:absolute;bottom:0;left:0;width:100%;height:3.2cqw;color:#0B0B0B;background:var(--paper);border-top:2px solid #0B0B0B}
+  .slide .safe{position:absolute;inset:5.9%;border:2px dashed var(--electric);z-index:6;pointer-events:none;display:none}
+  .carousel-viewport.show-safe .safe{display:block}
+  .slide-nav{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .slide-nav .counter{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
+  .slide-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .slide-thumbs button{min-height:44px;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--text);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .slide-thumbs button:hover{background:var(--acid);color:#0B0B0B}
+  .slide-thumbs button[aria-pressed="true"]{background:#0B0B0B;color:var(--acid)}
+  @media(prefers-color-scheme:dark){.slide-thumbs button[aria-pressed="true"]{background:var(--acid);color:#0B0B0B}}
+  .slide-detail .fig-accent{fill:#E63A2E}.slide-detail .fig-legs{fill:#2B3BFF}
+  .slide-detail[data-accent="electric"] .fig-accent{fill:#2B3BFF}.slide-detail[data-accent="electric"] .fig-legs{fill:#E63A2E}
+  .slide-detail[data-accent="magenta"] .fig-accent{fill:#FF2EA6}.slide-detail[data-accent="magenta"] .fig-legs{fill:#0B0B0B}
+  .caption-stack{display:grid;gap:20px}
+  .caption-meta{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-on-bg)}
+
+  /* ---------- COMPONENTS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    font-family:var(--font-display);text-transform:uppercase;font-size:16px;letter-spacing:.02em;
+    padding:12px 24px;border:2px solid var(--line);border-radius:0;text-decoration:none;
+    transition:transform 120ms var(--ease),box-shadow 120ms var(--ease);
+  }
+  .btn-primary{background:var(--acid);color:#0B0B0B;box-shadow:4px 4px 0 var(--shadow)}
+  .btn-secondary{background:var(--surface);color:var(--text);box-shadow:4px 4px 0 var(--shadow)}
+  .btn-primary:hover,.btn-secondary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+  .btn-primary:active,.btn-secondary:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+  .btn[aria-pressed="true"]{background:#0B0B0B;color:var(--acid)}
+  @media(prefers-color-scheme:dark){.btn[aria-pressed="true"]{background:var(--acid);color:#0B0B0B}}
+  .btn-ghost{
+    background:none;border:0;color:var(--text);font-family:var(--font-mono);font-size:13px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;
+    padding:12px 8px;min-height:48px;
+  }
+  .btn-ghost:hover{color:var(--electric)}
+  .comp-grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:900px){.comp-grid{grid-template-columns:1fr 1fr}}
+  .comp-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .card{border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+  .card-band{background:var(--acid);color:#0B0B0B;border-bottom:2px solid var(--line);padding:10px 18px;display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .card-body{padding:20px 18px}
+  .card-title{font-family:var(--font-display);text-transform:uppercase;font-size:34px;line-height:.95;margin:0 0 10px}
+  .card-body p{margin:0;color:var(--muted-on-bg);font-size:15px}
+  .tag{
+    display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:2px solid var(--line);
+    font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--surface);color:var(--text);
+  }
+  .tag-acid{background:var(--acid);color:#0B0B0B}
+  .tag-signal{background:#E63A2E;color:#F2EFE6}
+  .tag-electric{background:#2B3BFF;color:#F2EFE6}
+  .tag-ink{background:#0B0B0B;color:var(--acid)}
+  .comp-barcode{width:220px;height:52px;color:var(--text)}
+  .avatar-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .avatar{
+    width:96px;height:96px;background:var(--acid);color:#0B0B0B;border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:40px;flex:none;
+  }
+  .avatar-note{font-size:14px;color:var(--muted-on-bg);max-width:30ch;margin:0}
+
+  /* ---------- DO / DON'T ---------- */
+  .rules{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:820px){.rules{grid-template-columns:1fr 1fr}}
+  .rule-col{border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+  .rule-head{padding:14px 20px;border-bottom:2px solid var(--line);font-family:var(--font-display);text-transform:uppercase;font-size:30px;line-height:1;display:flex;justify-content:space-between;align-items:center}
+  .rule-head.do{background:var(--acid);color:#0B0B0B}
+  .rule-head.dont{background:#0B0B0B;color:var(--acid)}
+  .rule-col ul{list-style:none;margin:0;padding:8px 20px 16px}
+  .rule-col li{padding:10px 0 10px 34px;position:relative;border-bottom:2px solid var(--line);font-size:15px}
+  .rule-col li:last-child{border-bottom:0}
+  .rule-col li::before{
+    position:absolute;left:0;top:10px;font-family:var(--font-mono);font-weight:700;font-size:14px;
+    width:22px;height:22px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);
+  }
+  .rule-col .do-list li::before{content:"+";background:var(--acid);color:#0B0B0B}
+  .rule-col .dont-list li::before{content:"×";background:#E63A2E;color:#F2EFE6}
+
+  /* ---------- VOICE ---------- */
+  .voice-layout{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+  @media(min-width:900px){.voice-layout{grid-template-columns:1.2fr 1fr}}
+  .caption{border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+  .caption-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;border-bottom:2px solid var(--line);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .caption-body{padding:22px 18px;font-size:16px;line-height:1.6;white-space:pre-line}
+  .caption-body .hook{font-weight:700}
+  .voice-rules{list-style:none;margin:0;padding:0}
+  .voice-rules li{border:2px solid var(--line);background:var(--surface);box-shadow:6px 6px 0 var(--shadow);padding:16px 18px;margin-bottom:16px;font-size:15px}
+  .voice-rules .k{display:block;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:88px;background:#0B0B0B;color:#F2EFE6;border-top:2px solid #0B0B0B;overflow:hidden}
+  .foot-inner{max-width:1200px;margin:0 auto;padding:36px 24px 44px}
+  @media(min-width:768px){.foot-inner{padding:44px 48px 52px}}
+  .foot-word{font-family:var(--font-display);text-transform:uppercase;line-height:.9;font-size:clamp(44px,9.5vw,120px);white-space:nowrap;margin:0 0 24px -1vw;color:var(--acid)}
+  .foot-row{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-end;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:2}
+  .foot-barcode{width:168px;height:38px;color:#F2EFE6}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Barcode symbol: hand-drawn bars, reused via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="barcode" viewBox="0 0 168 38" preserveAspectRatio="none">
+    <g fill="currentColor">
+      <rect x="0" y="0" width="4" height="38"/><rect x="7" y="0" width="2" height="38"/>
+      <rect x="12" y="0" width="6" height="38"/><rect x="21" y="0" width="2" height="38"/>
+      <rect x="26" y="0" width="3" height="38"/><rect x="33" y="0" width="8" height="38"/>
+      <rect x="44" y="0" width="2" height="38"/><rect x="49" y="0" width="5" height="38"/>
+      <rect x="57" y="0" width="2" height="38"/><rect x="62" y="0" width="2" height="38"/>
+      <rect x="67" y="0" width="7" height="38"/><rect x="77" y="0" width="3" height="38"/>
+      <rect x="83" y="0" width="2" height="38"/><rect x="88" y="0" width="9" height="38"/>
+      <rect x="100" y="0" width="3" height="38"/><rect x="106" y="0" width="2" height="38"/>
+      <rect x="111" y="0" width="6" height="38"/><rect x="120" y="0" width="2" height="38"/>
+      <rect x="125" y="0" width="4" height="38"/><rect x="132" y="0" width="8" height="38"/>
+      <rect x="143" y="0" width="2" height="38"/><rect x="148" y="0" width="5" height="38"/>
+      <rect x="156" y="0" width="3" height="38"/><rect x="162" y="0" width="6" height="38"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="glyph g-plus" aria-hidden="true">+</span>
+    <span class="glyph g-lt" aria-hidden="true">&lt;</span>
+    <div class="hero-top mono">
+      <span class="badge"><span class="sq" aria-hidden="true"></span>Daily design practice — 09:00 / 18:00 WIB</span>
+      <span>Design system v1.0</span>
+    </div>
+    <h1 class="wordmark">Malsookism</h1>
+    <div class="hero-bottom">
+      <p class="tagline">Disposable body. Permanent signal.</p>
+      <div class="hero-meta mono">
+        <svg class="barcode hero-barcode" aria-hidden="true"><use href="#barcode"/></svg>
+        <div class="barcode-digits" aria-hidden="true">0900 1800 WIB</div>
+        <div>M// — MSK—09/18</div>
+        <div>One concept. Five slides. Twice a day.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Design system sections">
+  <div class="nav-inner">
+    <a class="mark" href="#top" aria-label="Malsookism, back to top">M//</a>
+    <a href="#palette">Palette</a>
+    <a href="#type">Type</a>
+    <a href="#poster">Slides</a>
+    <a href="#components">Components</a>
+    <a href="#rules">Do / Don’t</a>
+    <a href="#voice">Captions</a>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <!-- 01 PALETTE -->
+  <section id="palette" aria-labelledby="palette-title">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title" id="palette-title">Palette</h2>
+      <p class="sec-note">Flat fields only. One acid field per screen or post — if everything is acid, nothing is. Tap a swatch to copy its hex.</p>
+    </div>
+    <div class="palette" id="palette-grid"></div>
+    <p class="copy-status" id="copy-status" aria-live="polite"></p>
+    <div class="ratio" aria-hidden="true">
+      <div style="flex:45;background:var(--acid);color:#0B0B0B">45% FIELD</div>
+      <div style="flex:35;background:#0B0B0B;color:#F2EFE6">35% INK</div>
+      <div style="flex:15;background:var(--paper);color:#0B0B0B">15%</div>
+      <div style="flex:5;background:var(--signal);color:#F2EFE6">5%</div>
+    </div>
+    <p class="ratio-note mono">Composition ratio — field / ink+figure / counter-field / signal+electric+glitch combined</p>
+  </section>
+
+  <!-- 02 TYPE -->
+  <section id="type" aria-labelledby="type-title">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title" id="type-title">Typography</h2>
+      <p class="sec-note">Three free faces. Anton shouts, Space Grotesk explains, Space Mono timestamps. Display words may crop at the frame edge.</p>
+    </div>
+    <div class="type-grid">
+      <div class="panel">
+        <p class="label">Display — Anton 400 · uppercase · leading 0.9</p>
+        <p class="spec-display">Signal<br><span class="acid-word">Decay</span></p>
+        <p class="label" style="margin:22px 0 0">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ 0123456789</p>
+      </div>
+      <div class="panel">
+        <p class="label">Body — Space Grotesk 400/500/700 · leading 1.5</p>
+        <p class="spec-body">A public design gym. One concept, rendered hard, twice a day — legible in one second: one huge word, one figure, one acid field.</p>
+        <p class="label" style="margin:26px 0 14px">Mono — Space Mono · uppercase · tracking +0.08em</p>
+        <p class="spec-mono">Day 001 / 09:00 WIB<br>Procedural Blender<br>Original study — M//</p>
+      </div>
+    </div>
+    <div class="ramp" aria-label="Type scale">
+      <div class="ramp-row"><span class="ramp-size">96+ HERO</span><span class="ramp-text" style="font-size:clamp(38px,10vw,64px)">Malsookism</span></div>
+      <div class="ramp-row"><span class="ramp-size">56 H1</span><span class="ramp-text" style="font-size:clamp(30px,8vw,44px)">Disposable body</span></div>
+      <div class="ramp-row"><span class="ramp-size">32 SECT</span><span class="ramp-text" style="font-size:clamp(24px,6.5vw,32px)">Permanent signal</span></div>
+      <div class="ramp-row"><span class="ramp-size">20 SUB</span><span style="font-size:20px;font-weight:500">Runner shell study, day one</span></div>
+      <div class="ramp-row"><span class="ramp-size">16 BODY</span><span style="font-size:16px">Captions and web body copy sit at sixteen.</span></div>
+      <div class="ramp-row"><span class="ramp-size">12 LABEL</span><span class="mono" style="font-size:12px;font-weight:700">Eyebrow — 09:00 / 18:00 WIB</span></div>
+    </div>
+  </section>
+
+  <!-- 03 POSTER -->
+  <section id="poster" aria-labelledby="poster-title">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title" id="poster-title">Carousel slides</h2>
+      <p class="sec-note">Threads + Instagram, built as slides — never compacted into one image. Each slide has one job, so the post breathes and the swipe does the storytelling.</p>
+    </div>
+    <div class="poster-layout">
+      <div>
+      <div class="carousel-viewport" id="carousel">
+      <div class="carousel-track" id="carousel-track">
+      <div class="poster slide" id="poster-mock" data-layout="split" data-accent="signal" role="img" aria-label="Topic-branded poster template mock: split acid and paper field, huge display word, figure crossing the seam, topic codename, crop marks and barcode">
+        <div class="field-top"></div>
+        <div class="seam"></div>
+        <div class="p-index" id="p-index" aria-hidden="true">001</div>
+        <div class="p-eyebrow"><span id="p-eyebrow">Shell Protocol — Day 001 / 09:00</span><span id="p-mark">RS//</span></div>
+        <p class="p-word" id="p-word">Runner</p>
+        <svg class="p-figure" viewBox="0 0 300 460" aria-hidden="true">
+          <circle cx="150" cy="52" r="40" fill="#F2EFE6" stroke="#0B0B0B" stroke-width="5"/>
+          <rect x="128" y="44" width="14" height="8" fill="#0B0B0B"/>
+          <rect x="158" y="44" width="14" height="8" fill="#0B0B0B"/>
+          <rect x="138" y="70" width="24" height="6" fill="#0B0B0B"/>
+          <path d="M108 108 L192 108 L178 268 L122 268 Z" fill="#0B0B0B"/>
+          <path d="M108 108 L58 128 L34 252 L62 260 L92 168 L100 268 L122 268 Z" fill="#0B0B0B"/>
+          <path d="M192 108 L242 128 L266 252 L238 260 L208 168 L200 268 L178 268 Z" fill="#0B0B0B"/>
+          <path class="fig-accent" d="M108 108 L58 128 L70 160 L112 142 Z"/>
+          <path class="fig-accent" d="M192 108 L242 128 L230 160 L188 142 Z"/>
+          <rect x="136" y="150" width="28" height="34" fill="#C8F31D"/>
+          <path class="fig-legs" d="M122 268 L146 268 L142 448 L112 448 Z"/>
+          <path class="fig-legs" d="M154 268 L178 268 L188 448 L158 448 Z"/>
+          <g>
+            <rect x="196" y="150" width="14" height="14" fill="#FF2EA6"/>
+            <rect x="214" y="176" width="10" height="10" fill="#19E3FF"/>
+            <rect x="88" y="196" width="12" height="12" fill="#19E3FF"/>
+            <rect x="72" y="224" width="9" height="9" fill="#FF2EA6"/>
+            <rect x="180" y="300" width="12" height="12" fill="#FF2EA6"/>
+            <rect x="104" y="330" width="10" height="10" fill="#E63A2E"/>
+            <rect x="196" y="368" width="9" height="9" fill="#19E3FF"/>
+            <rect x="92" y="402" width="11" height="11" fill="#FF2EA6"/>
+            <rect x="228" y="238" width="8" height="8" fill="#E63A2E"/>
+            <rect x="150" y="228" width="10" height="10" fill="#FF2EA6"/>
+          </g>
+        </svg>
+        <div id="p-glyphs" aria-hidden="true"></div>
+        <div class="p-side" id="p-side">RS-001A · Runner shell</div>
+        <div class="p-small left" id="p-foot-left">Biosynthetic study<br>Graphic retro-futurism</div>
+        <svg class="barcode p-barcode" aria-hidden="true"><use href="#barcode"/></svg>
+        <div class="p-small right">Procedural Blender<br>Original study</div>
+        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <div class="safe" aria-hidden="true"><span>64px safe</span></div>
+      </div>
+
+      <div class="slide slide-idea" role="img" aria-label="Slide 2, the idea: the hook line huge in acid on ink">
+        <div class="s-eyebrow"><span data-t="series"></span><span>02 / Idea</span></div>
+        <div class="s-index" data-t="padded" aria-hidden="true"></div>
+        <p class="idea-hook" data-t="hook"></p>
+        <p class="idea-sub" data-t="ideaSub"></p>
+        <div class="s-foot"><span data-t="code"></span><span>Swipe →</span></div>
+        <div class="safe" aria-hidden="true"></div>
+      </div>
+      <div class="slide slide-detail" role="img" aria-label="Slide 3, detail: cropped figure with design callouts">
+        <div class="s-eyebrow"><span data-t="code"></span><span>03 / Detail</span></div>
+        <div class="detail-fig" id="detail-fig" aria-hidden="true"></div>
+        <ul class="callouts">
+          <li><span class="n">01</span><span class="t">Acid field</span><span class="d">One flat field carries the whole post.</span></li>
+          <li><span class="n">02</span><span class="t" data-t="accentName">Signal accent</span><span class="d">One hot element, maximum. Nothing else shouts.</span></li>
+          <li><span class="n">03</span><span class="t">Glitch ≤2%</span><span class="d">Magenta + cyan pixels only. Dissolve, not decoration.</span></li>
+        </ul>
+        <div class="s-foot"><span data-t="mark"></span><span>Swipe →</span></div>
+        <div class="safe" aria-hidden="true"></div>
+      </div>
+      <div class="slide slide-process" role="img" aria-label="Slide 4, process: four production steps on acid">
+        <div class="s-eyebrow"><span data-t="topic"></span><span>04 / Process</span></div>
+        <p class="proc-title">How it<br>was made</p>
+        <ul class="steps">
+          <li><span class="n">01</span><span class="t">Blockout</span><span class="d">Figure + seam first</span></li>
+          <li><span class="n">02</span><span class="t">Flat fields</span><span class="d" data-t="layoutName">Split layout</span></li>
+          <li><span class="n">03</span><span class="t">Glitch pass</span><span class="d">Pixels, not filters</span></li>
+          <li><span class="n">04</span><span class="t">Type + furniture</span><span class="d">Anton / mono / barcode</span></li>
+        </ul>
+        <div class="s-foot"><span>Procedural Blender</span><span>Swipe →</span></div>
+        <div class="safe" aria-hidden="true"></div>
+      </div>
+      <div class="slide slide-credits" role="img" aria-label="Slide 5, credits: topic mark, codename, credits and hashtags">
+        <div class="s-eyebrow"><span data-t="eyebrow"></span><span>05 / Credits</span></div>
+        <p class="cred-mark" data-t="mark"></p>
+        <p class="cred-code" data-t="code"></p>
+        <p class="cred-body" data-t="footer"></p>
+        <p class="cred-tags" data-t="tags"></p>
+        <svg class="barcode p-barcode" aria-hidden="true"><use href="#barcode"/></svg>
+        <div class="safe" aria-hidden="true"></div>
+      </div>
+      </div>
+      </div>
+      <div class="slide-nav">
+        <button class="btn btn-secondary btn-small" type="button" id="slide-prev">← Prev</button>
+        <button class="btn btn-secondary btn-small" type="button" id="slide-next">Next →</button>
+        <span class="counter" id="slide-counter" aria-live="polite">Slide 1 / 5 — Cover</span>
+      </div>
+      <div class="slide-thumbs" role="group" aria-label="Jump to slide">
+        <button type="button" class="thumb-btn" data-slide="0" aria-pressed="true">01 Cover</button>
+        <button type="button" class="thumb-btn" data-slide="1" aria-pressed="false">02 Idea</button>
+        <button type="button" class="thumb-btn" data-slide="2" aria-pressed="false">03 Detail</button>
+        <button type="button" class="thumb-btn" data-slide="3" aria-pressed="false">04 Process</button>
+        <button type="button" class="thumb-btn" data-slide="4" aria-pressed="false">05 Credits</button>
+      </div>
+      </div>
+
+      <div>
+        <ul class="spec-list">
+          <li><span class="k">Format</span><span>Carousel, 5 slides — one job per slide. Never compact the post into a single image</span></li>
+          <li><span class="k">01 Cover</span><span>The scroll-stopper: huge word + figure + acid. Must read at thumbnail size</span></li>
+          <li><span class="k">02 Idea</span><span>The hook, full-bleed. One sentence, nothing competing with it</span></li>
+          <li><span class="k">03 Detail</span><span>Cropped figure + three callouts: field, accent, glitch</span></li>
+          <li><span class="k">04 Process</span><span>How it was made, four steps. The design-gym receipt</span></li>
+          <li><span class="k">05 Credits</span><span>Topic mark, codename, credits, hashtags, barcode tear-off</span></li>
+          <li><span class="k">Canvas</span><span>1080 × 1350 px per slide (4:5) — same frames serve Instagram and Threads</span></li>
+          <li><span class="k">Penpot</span><span>One frame per slide, named 01-cover → 05-credits. Export PNG / SVG / PDF per frame — never flatten the carousel into one board</span></li>
+          <li><span class="k">Naming</span><span>Topic-derived only: series, codename and mark come from the day’s subject — no house brand on the slides</span></li>
+          <li><span class="k">Safe margin</span><span>64px for text on every slide; word + figure may bleed on the cover</span></li>
+        </ul>
+        <div class="controls">
+          <h3>Build today’s slides</h3>
+          <div class="field">
+            <label for="topic-input">Topic</label>
+            <input id="topic-input" type="text" value="Runner shell" maxlength="40" autocomplete="off" />
+          </div>
+          <div class="chip-row" role="group" aria-label="Topic presets">
+            <button class="chip preset" type="button">Runner shell</button>
+            <button class="chip preset" type="button">Orbital shrine</button>
+            <button class="chip preset" type="button">Brutalist mech</button>
+            <button class="chip preset" type="button">Han river night</button>
+            <button class="chip preset" type="button">Ramen rain</button>
+            <button class="chip preset" type="button">Signal decay</button>
+          </div>
+          <div class="field">
+            <label for="word-input">Display word</label>
+            <input id="word-input" type="text" value="Runner" maxlength="12" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="day-input">Day number</label>
+            <input id="day-input" type="number" value="1" min="1" max="999" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label id="slot-label">Drop slot</label>
+            <div class="seg-row" role="group" aria-labelledby="slot-label">
+              <button class="btn btn-secondary btn-small slot-btn" type="button" data-slot="09:00" aria-pressed="true">09:00</button>
+              <button class="btn btn-secondary btn-small slot-btn" type="button" data-slot="18:00" aria-pressed="false">18:00</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="layout-label">Layout</label>
+            <div class="seg-row" role="group" aria-labelledby="layout-label">
+              <button class="btn btn-secondary btn-small layout-btn" type="button" data-layout="split" aria-pressed="true">Split</button>
+              <button class="btn btn-secondary btn-small layout-btn" type="button" data-layout="acid" aria-pressed="false">Full acid</button>
+              <button class="btn btn-secondary btn-small layout-btn" type="button" data-layout="ink" aria-pressed="false">Ink top</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="accent-label">Accent</label>
+            <div class="seg-row" role="group" aria-labelledby="accent-label">
+              <button class="btn btn-secondary btn-small accent-btn" type="button" data-accent="signal" aria-pressed="true">Signal</button>
+              <button class="btn btn-secondary btn-small accent-btn" type="button" data-accent="electric" aria-pressed="false">Electric</button>
+              <button class="btn btn-secondary btn-small accent-btn" type="button" data-accent="magenta" aria-pressed="false">Magenta</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <button class="btn btn-secondary btn-small" type="button" id="shuffle-btn">Shuffle glyphs</button>
+            <button class="btn btn-secondary btn-small" type="button" id="safe-btn" aria-pressed="false">Safe margin</button>
+            <button class="btn btn-primary btn-small" type="button" id="download-btn">Download slide PNG</button>
+            <button class="btn btn-secondary btn-small" type="button" id="download-all-btn">Download all 5</button>
+          </div>
+          <p class="copy-status" id="poster-status" aria-live="polite"></p>
+        </div>
+
+        <div class="terms-head">
+          <h3>Terms from the topic</h3>
+          <button class="btn-ghost" type="button" id="copy-terms" style="min-height:44px">Copy all</button>
+        </div>
+        <ul class="terms" id="terms-list">
+          <li><span class="k">Series</span><span class="v" id="term-series"></span><button class="copy-term" type="button" data-term="term-series">Copy</button></li>
+          <li><span class="k">Codename</span><span class="v" id="term-code"></span><button class="copy-term" type="button" data-term="term-code">Copy</button></li>
+          <li><span class="k">Mark</span><span class="v" id="term-mark"></span><button class="copy-term" type="button" data-term="term-mark">Copy</button></li>
+          <li><span class="k">Eyebrow</span><span class="v" id="term-eyebrow"></span><button class="copy-term" type="button" data-term="term-eyebrow">Copy</button></li>
+          <li><span class="k">Hook</span><span class="v" id="term-hook"></span><button class="copy-term" type="button" data-term="term-hook">Copy</button></li>
+          <li><span class="k">Footer</span><span class="v" id="term-footer"></span><button class="copy-term" type="button" data-term="term-footer">Copy</button></li>
+          <li><span class="k">Hashtags</span><span class="v" id="term-tags"></span><button class="copy-term" type="button" data-term="term-tags">Copy</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COMPONENTS -->
+  <section id="components" aria-labelledby="components-title">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title" id="components-title">Components</h2>
+      <p class="sec-note">Square corners, 2px ink borders, hard offset shadows. No blur, no glass, no pills. Press them — they move like stamps.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="panel">
+        <p class="label">Buttons — primary / secondary / ghost</p>
+        <div class="comp-row">
+          <button class="btn btn-primary" type="button">Post it</button>
+          <button class="btn btn-secondary" type="button">Render again</button>
+          <button class="btn-ghost" type="button">Skip slot →</button>
+        </div>
+        <p class="label" style="margin:28px 0 14px">Tags / chips — mono, square</p>
+        <div class="comp-row">
+          <span class="tag tag-acid">Go — 09:00</span>
+          <span class="tag tag-electric">Info</span>
+          <span class="tag tag-signal">Alert</span>
+          <span class="tag tag-ink">M// Day 001</span>
+          <span class="tag">Blender</span>
+        </div>
+        <p class="label" style="margin:28px 0 14px">Barcode strip — decorative</p>
+        <svg class="barcode comp-barcode" aria-hidden="true"><use href="#barcode"/></svg>
+        <div class="barcode-digits mono" aria-hidden="true">0900 1800 WIB</div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-band"><span>Day 001 — 09:00 drop</span><span>M//</span></div>
+          <div class="card-body">
+            <h3 class="card-title">Runner shell study</h3>
+            <p>Acid field, huge condensed type, glitch-dissolve over a biosynthetic body built to be replaced.</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:20px">
+          <div class="field" style="margin-bottom:0">
+            <label for="concept-input">Concept of the day</label>
+            <input id="concept-input" type="text" placeholder="e.g. orbital shrine, brutalist mech…" autocomplete="off" />
+          </div>
+        </div>
+        <div class="panel avatar-row" style="margin-top:20px">
+          <div class="avatar" aria-hidden="true">M//</div>
+          <p class="avatar-note"><span class="mono" style="font-weight:700;color:var(--text)">Avatar / short mark</span><br>Acid square, black M//, 12% padding. Never outline, gradient, or glitch the profile mark.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 DO / DON'T -->
+  <section id="rules" aria-labelledby="rules-title">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title" id="rules-title">Do / Don’t</h2>
+      <p class="sec-note">Loud, systematic, a little unhinged. Corporate-brutalist on the surface, handmade underneath.</p>
+    </div>
+    <div class="rules">
+      <div class="rule-col">
+        <div class="rule-head do"><span>Do</span><span aria-hidden="true">+</span></div>
+        <ul class="do-list">
+          <li>Huge type that crops at the frame edge</li>
+          <li>Flat acid fields and hard offset shadows</li>
+          <li>Square corners, 2px ink borders, mono labels</li>
+          <li>One hot accent per composition, maximum</li>
+          <li>Show the process — visible seams are fine</li>
+          <li>Keep the streak: 09:00 and 18:00, every day</li>
+        </ul>
+      </div>
+      <div class="rule-col">
+        <div class="rule-head dont"><span>Don’t</span><span aria-hidden="true">×</span></div>
+        <ul class="dont-list">
+          <li>Gradients, blur, or glassmorphism</li>
+          <li>Rounded pill UI or beige minimalism</li>
+          <li>Purple-neon gaming cliché</li>
+          <li>Copying a studio’s key art, logos, or type</li>
+          <li>Paid fonts or emoji standing in for icons</li>
+          <li>Posting before the exact render + caption are approved</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 VOICE -->
+  <section id="voice" aria-labelledby="voice-title">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title" id="voice-title">Captions</h2>
+      <p class="sec-note">Same post, two captions. Instagram carries the full story + hashtags; Threads stays short and conversational. Both generate live from the topic above.</p>
+    </div>
+    <div class="voice-layout">
+      <div class="caption-stack">
+        <div class="caption">
+          <div class="caption-head"><span>Instagram caption</span><button class="btn-ghost" type="button" id="copy-caption" style="min-height:44px">Copy</button></div>
+          <div class="caption-body" id="caption-text"></div>
+          <div class="caption-head" style="border-top:2px solid var(--line);border-bottom:0"><span class="caption-meta" id="caption-count"></span><span class="caption-meta">Hook → swipe map → credit → hashtags</span></div>
+        </div>
+        <div class="caption">
+          <div class="caption-head"><span>Threads caption</span><button class="btn-ghost" type="button" id="copy-threads" style="min-height:44px">Copy</button></div>
+          <div class="caption-body" id="threads-text"></div>
+          <div class="caption-head" style="border-top:2px solid var(--line);border-bottom:0"><span class="caption-meta" id="threads-count"></span><span class="caption-meta">Short, human, no hashtag stack</span></div>
+        </div>
+      </div>
+      <ul class="voice-rules">
+        <li><span class="k">Hook first, both platforms</span>All caps, six words or fewer, ends with a period. It’s slide 02 and line one of the caption.</li>
+        <li><span class="k">Instagram = the archive</span>Full story: day counter, swipe map (cover → idea → detail → process → credits), process note, credit, then 3–5 hashtags on the last line.</li>
+        <li><span class="k">Threads = the conversation</span>Under 500 characters, plain-spoken, at most one hashtag. Say what it is, invite the swipe, name the next drop. No hashtag stack, no “link in bio”.</li>
+        <li><span class="k">Day counter</span>Every caption carries “Day NNN” and the slot. The streak is the brand.</li>
+        <li><span class="k">Credit + originality</span>Name the inspiration; state it’s an original study when riffing on a game or brand.</li>
+        <li><span class="k">One emoji maximum</span>The acid square 🟢 is the house emoji. Nothing else.</li>
+      </ul>
+    </div>
+    <p class="copy-status" id="caption-status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p class="foot-word">Malsookism</p>
+    <div class="foot-row">
+      <div>
+        <svg class="barcode foot-barcode" aria-hidden="true"><use href="#barcode"/></svg>
+        <div class="barcode-digits" aria-hidden="true">0900 1800 WIB</div>
+      </div>
+      <div>MSK—09/18 · Design system v1.0<br>Disposable body. Permanent signal.</div>
+      <div>Procedural Blender<br>Original studies only</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Palette ---- */
+  var COLORS = [
+    {name:"Acid",          hex:"#C8F31D", role:"Primary field. Poster top halves, hero blocks, primary buttons. The scroll-stopper.", dark:false},
+    {name:"Paper",         hex:"#F2EFE6", role:"Off-white base. Poster bottom halves, page background, cards.", dark:false},
+    {name:"Ink",           hex:"#0B0B0B", role:"Type, outlines, figure bodies. Default text on acid and paper.", dark:true},
+    {name:"Signal Red",    hex:"#E63A2E", role:"One hot element per composition, maximum. Alerts, shoulder panels.", dark:true},
+    {name:"Electric Blue", hex:"#2B3BFF", role:"Secondary accent, links, the cold counterweight to signal red.", dark:true},
+    {name:"Glitch Magenta",hex:"#FF2EA6", role:"Glitch pixels only, ≤2% of frame. Never a field color.", dark:false},
+    {name:"Glitch Cyan",   hex:"#19E3FF", role:"Glitch pixels and data traces only, ≤2% of frame.", dark:false},
+    {name:"Muted",         hex:"#6E6A5E", role:"Fine type and caption metadata on paper.", dark:true}
+  ];
+  var grid = document.getElementById("palette-grid");
+  var status = document.getElementById("copy-status");
+
+  function copyText(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta); done(ok);
+    }
+  }
+
+  COLORS.forEach(function(c){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "swatch";
+    btn.setAttribute("aria-label", "Copy " + c.name + " hex " + c.hex);
+    var field = document.createElement("div");
+    field.className = "sw-field";
+    field.style.background = c.hex;
+    field.style.color = c.dark ? "#F2EFE6" : "#0B0B0B";
+    var hint = document.createElement("span");
+    hint.className = "copy-hint";
+    hint.textContent = "Copy";
+    field.appendChild(hint);
+    var body = document.createElement("div");
+    body.className = "sw-body";
+    var name = document.createElement("div"); name.className = "sw-name"; name.textContent = c.name;
+    var hex = document.createElement("div"); hex.className = "sw-hex"; hex.textContent = c.hex;
+    var role = document.createElement("p"); role.className = "sw-role"; role.textContent = c.role;
+    body.appendChild(name); body.appendChild(hex); body.appendChild(role);
+    btn.appendChild(field); btn.appendChild(body);
+    btn.addEventListener("click", function(){
+      copyText(c.hex, function(ok){
+        hint.textContent = ok ? "Copied" : c.hex;
+        status.textContent = ok ? (c.name + " " + c.hex + " copied to clipboard.") : ("Copy failed — hex is " + c.hex);
+        window.setTimeout(function(){ hint.textContent = "Copy"; }, 1600);
+      });
+    });
+    grid.appendChild(btn);
+  });
+
+  /* ---- Poster template: topic-derived terms, layouts, PNG export ---- */
+  var topicInput = document.getElementById("topic-input");
+  var wordInput = document.getElementById("word-input");
+  var dayInput = document.getElementById("day-input");
+  var pWord = document.getElementById("p-word");
+  var pEyebrow = document.getElementById("p-eyebrow");
+  var pMark = document.getElementById("p-mark");
+  var pIndex = document.getElementById("p-index");
+  var pSide = document.getElementById("p-side");
+  var pFootLeft = document.getElementById("p-foot-left");
+  var pGlyphs = document.getElementById("p-glyphs");
+  var poster = document.getElementById("poster-mock");
+  var posterStatus = document.getElementById("poster-status");
+  var slot = "09:00", layout = "split", accent = "signal", wordManual = false;
+  var currentSlide = 0, instaText = "", threadsText = "";
+  var SLIDE_NAMES = ["Cover","Idea","Detail","Process","Credits"];
+  var terms = {};
+
+  var FAMILIES = [
+    {keys:["ramen","noodle","kitchen","cafe","food","steam"], suffix:"Service",
+     hook:"STEAM OVER STATIC.", foot:["Steam study","Night-service graphic"],
+     tags:"#FoodArt #NightScene #Blender3D #ConceptArt"},
+    {keys:["shell","runner","body","marathon","clone","android","biosynthetic"], suffix:"Protocol",
+     hook:"BUILT TO BE REPLACED.", foot:["Biosynthetic study","Retro-futurism"],
+     tags:"#CharacterDesign #SciFiArt #Blender3D #ConceptArt"},
+    {keys:["shrine","temple","orbital","ritual","altar","orbit"], suffix:"Rite",
+     hook:"ORBIT IS A PRAYER.", foot:["Ritual architecture","Orbital study"],
+     tags:"#SciFiArt #EnvironmentArt #Blender3D #ConceptArt"},
+    {keys:["mech","robot","machine","armor","armour","tank","brutalist"], suffix:"Assembly",
+     hook:"STEEL REMEMBERS.", foot:["Machine study","Brutalist graphic"],
+     tags:"#Mecha #HardSurface #Blender3D #ConceptArt"},
+    {keys:["signal","glitch","data","decay","static","transmission"], suffix:"Transmission",
+     hook:"THE SIGNAL OUTLIVES THE SOURCE.", foot:["Signal study","Glitch graphic"],
+     tags:"#GlitchArt #SciFiArt #Blender3D #ConceptArt"},
+    {keys:["river","rain","ocean","night","han","water","city"], suffix:"Field Notes",
+     hook:"STILL WATER. LOUD CITY.", foot:["Night field study","River graphic"],
+     tags:"#NightScene #EnvironmentArt #Blender3D #ConceptArt"}
+  ];
+  var FALLBACK = {suffix:"Study", hook:null, foot:["Concept study","Graphic study"],
+                  tags:"#Blender3D #B3D #ConceptArt #DailyRender"};
+
+  function titleCase(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+
+  function derive(){
+    var raw = (topicInput.value || "").trim();
+    var words = raw.replace(/[^a-zA-Z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+    if (!words.length) words = ["Untitled"];
+    var lower = words.join(" ").toLowerCase();
+    var fam = FALLBACK;
+    for (var i = 0; i < FAMILIES.length; i++){
+      if (FAMILIES[i].keys.some(function(k){ return lower.indexOf(k) > -1; })){ fam = FAMILIES[i]; break; }
+    }
+    var day = parseInt(dayInput.value, 10);
+    if (isNaN(day) || day < 1) day = 1;
+    if (day > 999) day = 999;
+    var padded = ("00" + day).slice(-3);
+    var initials = words.slice(0, 3).map(function(w){ return w.charAt(0).toUpperCase(); }).join("");
+    if (initials.length < 2) initials = (words[0].slice(0, 2)).toUpperCase();
+    var series = titleCase(words[words.length - 1]) + " " + fam.suffix;
+    var code = initials + "-" + padded + (slot === "09:00" ? "A" : "B");
+    var topicTag = "#" + words.map(titleCase).join("");
+    terms = {
+      topic: words.map(titleCase).join(" "),
+      series: series,
+      code: code,
+      mark: initials + "//",
+      eyebrow: series + " — Day " + padded + " / " + slot,
+      hook: fam.hook || (words.join(" ").toUpperCase() + ". RENDERED HARD."),
+      footer: fam.foot.join(" / ") + " — Procedural Blender, original study",
+      footLines: fam.foot,
+      tags: topicTag + " " + fam.tags,
+      padded: padded,
+      longest: words.slice().sort(function(a, b){ return b.length - a.length; })[0]
+    };
+    return terms;
+  }
+
+  var glyphState = [
+    {ch:"<", x:8, y:56, size:13}, {ch:":", x:86, y:60, size:11},
+    {ch:"+", x:9, y:76, size:10}, {ch:">", x:82, y:80, size:12},
+    {ch:"/", x:14, y:64, size:9}, {ch:"×", x:88, y:70, size:9}
+  ];
+  function renderGlyphs(){
+    pGlyphs.innerHTML = "";
+    glyphState.forEach(function(g){
+      var el = document.createElement("span");
+      el.className = "p-glyph";
+      el.textContent = g.ch;
+      el.style.left = g.x + "%";
+      el.style.top = g.y + "%";
+      el.style.fontSize = g.size + "cqw";
+      pGlyphs.appendChild(el);
+    });
+  }
+
+  function renderPoster(){
+    derive();
+    if (!wordManual) wordInput.value = titleCase(terms.longest);
+    var word = (wordInput.value || "").trim().toUpperCase().replace(/\s+/g, " ") || terms.longest.toUpperCase();
+    pWord.textContent = word;
+    pWord.style.fontSize = Math.min(21, 118 / Math.max(word.length, 1)) + "cqw";
+    pEyebrow.textContent = terms.eyebrow;
+    pMark.textContent = terms.mark;
+    pIndex.textContent = terms.padded;
+    pSide.textContent = terms.code + " · " + terms.topic;
+    pFootLeft.innerHTML = "";
+    pFootLeft.appendChild(document.createTextNode(terms.footLines[0]));
+    pFootLeft.appendChild(document.createElement("br"));
+    pFootLeft.appendChild(document.createTextNode(terms.footLines[1]));
+    poster.setAttribute("data-layout", layout);
+    poster.setAttribute("data-accent", accent);
+    document.getElementById("term-series").textContent = terms.series;
+    document.getElementById("term-code").textContent = terms.code;
+    document.getElementById("term-mark").textContent = terms.mark;
+    document.getElementById("term-eyebrow").textContent = terms.eyebrow;
+    document.getElementById("term-hook").textContent = terms.hook;
+    document.getElementById("term-footer").textContent = terms.footer;
+    document.getElementById("term-tags").textContent = terms.tags;
+    /* bind every slide + captions from the same terms */
+    var accentName = accent === "electric" ? "Electric accent" : accent === "magenta" ? "Magenta accent" : "Signal accent";
+    var layoutName = layout === "acid" ? "Full acid layout" : layout === "ink" ? "Ink top layout" : "Split layout";
+    var nextSlot = slot === "09:00" ? "18:00" : "09:00 tomorrow";
+    var bind = {
+      series: terms.series, code: terms.code, mark: terms.mark, eyebrow: terms.eyebrow,
+      hook: terms.hook, footer: terms.footer, tags: terms.tags, topic: terms.topic,
+      padded: terms.padded, accentName: accentName, layoutName: layoutName,
+      ideaSub: terms.topic + " — " + terms.footLines.join(", ").toLowerCase() + ". One concept, five slides, no filler."
+    };
+    document.querySelectorAll("[data-t]").forEach(function(el){
+      var v = bind[el.getAttribute("data-t")];
+      if (v != null) el.textContent = v;
+    });
+    var detail = document.querySelector(".slide-detail");
+    if (detail) detail.setAttribute("data-accent", accent);
+    instaText = terms.hook + " \uD83D\uDFE2\n\n" +
+      "Day " + terms.padded + " \u2014 " + slot + " drop. " + terms.topic + " (" + terms.code + "), " + terms.series + ".\n\n" +
+      "Swipe: cover \u2192 idea \u2192 detail \u2192 process \u2192 credits.\n\n" +
+      terms.footer + ".\n\n" + terms.tags;
+    threadsText = terms.hook + " \uD83D\uDFE2\n\n" +
+      "Day " + terms.padded + ", " + slot + " \u2014 " + terms.topic.toLowerCase() + " (" + terms.code + ").\n" +
+      "Five slides: cover, idea, detail, process, credits. Procedural Blender, original study.\n" +
+      "Next drop " + nextSlot + ".";
+    var capEl = document.getElementById("caption-text");
+    var thrEl = document.getElementById("threads-text");
+    if (capEl) capEl.textContent = instaText;
+    if (thrEl) thrEl.textContent = threadsText;
+    var cc = document.getElementById("caption-count");
+    var tc = document.getElementById("threads-count");
+    if (cc) cc.textContent = instaText.length + " / 2,200 chars";
+    if (tc) tc.textContent = threadsText.length + " / 500 chars";
+  }
+
+  topicInput.addEventListener("input", renderPoster);
+  dayInput.addEventListener("input", renderPoster);
+  wordInput.addEventListener("input", function(){ wordManual = true; renderPoster(); });
+  document.querySelectorAll(".preset").forEach(function(b){
+    b.addEventListener("click", function(){
+      topicInput.value = b.textContent.trim();
+      wordManual = false;
+      renderPoster();
+    });
+  });
+
+  function segGroup(selector, attr, set){
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        set(b.getAttribute(attr));
+        btns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderPoster();
+      });
+    });
+  }
+  segGroup(".slot-btn", "data-slot", function(v){ slot = v; });
+  segGroup(".layout-btn", "data-layout", function(v){ layout = v; });
+  segGroup(".accent-btn", "data-accent", function(v){ accent = v; });
+
+  var safeBtn = document.getElementById("safe-btn");
+  safeBtn.addEventListener("click", function(){
+    var on = document.getElementById("carousel").classList.toggle("show-safe");
+    poster.classList.toggle("show-safe", on);
+    safeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  /* ---- Carousel navigation ---- */
+  var track = document.getElementById("carousel-track");
+  var counter = document.getElementById("slide-counter");
+  function goToSlide(i){
+    currentSlide = Math.max(0, Math.min(4, i));
+    track.style.transform = "translateX(" + (-currentSlide * 100) + "%)";
+    counter.textContent = "Slide " + (currentSlide + 1) + " / 5 \u2014 " + SLIDE_NAMES[currentSlide];
+    document.querySelectorAll(".thumb-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-slide"), 10) === currentSlide ? "true" : "false");
+    });
+  }
+  document.getElementById("slide-prev").addEventListener("click", function(){ goToSlide(currentSlide - 1); });
+  document.getElementById("slide-next").addEventListener("click", function(){ goToSlide(currentSlide + 1); });
+  document.querySelectorAll(".thumb-btn").forEach(function(b){
+    b.addEventListener("click", function(){ goToSlide(parseInt(b.getAttribute("data-slide"), 10)); });
+  });
+  /* clone the cover figure into the detail slide, cropped by the frame */
+  (function(){
+    var src = poster.querySelector(".p-figure");
+    var host = document.getElementById("detail-fig");
+    if (src && host){ var c = src.cloneNode(true); c.removeAttribute("class"); host.appendChild(c); }
+  })();
+
+  document.getElementById("shuffle-btn").addEventListener("click", function(){
+    var chars = ["+", "<", ">", ":", "/", "×"];
+    glyphState = chars.map(function(ch, i){
+      var left = i % 2 === 0;
+      return {ch: ch,
+              x: left ? 7 + Math.random() * 13 : 78 + Math.random() * 13,
+              y: 53 + Math.random() * 34,
+              size: 8 + Math.random() * 5};
+    });
+    renderGlyphs();
+  });
+
+  document.querySelectorAll(".copy-term").forEach(function(b){
+    b.addEventListener("click", function(){
+      var text = document.getElementById(b.getAttribute("data-term")).textContent;
+      copyText(text, function(ok){
+        b.textContent = ok ? "Copied" : "Failed";
+        posterStatus.textContent = ok ? ("Copied: " + text) : "Copy failed — select the term manually.";
+        window.setTimeout(function(){ b.textContent = "Copy"; }, 1600);
+      });
+    });
+  });
+  document.getElementById("copy-terms").addEventListener("click", function(){
+    var block = [terms.series, terms.code + " · " + terms.mark, terms.eyebrow,
+                 terms.hook, terms.footer, terms.tags].join("\n");
+    copyText(block, function(ok){
+      posterStatus.textContent = ok ? "All topic terms copied." : "Copy failed — copy terms individually.";
+    });
+  });
+
+  /* ---- PNG export: each slide separately at 1080x1350 ---- */
+  function wrapText(ctx, text, x, y, maxW, lineH){
+    var words = String(text).split(/\s+/), line = "", yy = y;
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, yy); yy += lineH; line = w; }
+      else line = test;
+    });
+    if (line) ctx.fillText(line, x, yy);
+    return yy + lineH;
+  }
+  function drawFigure(ctx, fx, fy, fw, accentHex, legsHex){
+    var INK = "#0B0B0B", PAPER = "#F2EFE6", ACID = "#C8F31D", sc = fw / 300;
+    function poly(pts, fill){
+      ctx.fillStyle = fill; ctx.beginPath();
+      pts.forEach(function(pt, i){
+        var x = fx + pt[0] * sc, y = fy + pt[1] * sc;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath(); ctx.fill();
+    }
+    poly([[108,108],[192,108],[178,268],[122,268]], INK);
+    poly([[108,108],[58,128],[34,252],[62,260],[92,168],[100,268],[122,268]], INK);
+    poly([[192,108],[242,128],[266,252],[238,260],[208,168],[200,268],[178,268]], INK);
+    poly([[108,108],[58,128],[70,160],[112,142]], accentHex);
+    poly([[192,108],[242,128],[230,160],[188,142]], accentHex);
+    poly([[122,268],[146,268],[142,448],[112,448]], legsHex);
+    poly([[154,268],[178,268],[188,448],[158,448]], legsHex);
+    ctx.fillStyle = ACID; ctx.fillRect(fx + 136 * sc, fy + 150 * sc, 28 * sc, 34 * sc);
+    ctx.beginPath(); ctx.arc(fx + 150 * sc, fy + 52 * sc, 40 * sc, 0, Math.PI * 2);
+    ctx.fillStyle = PAPER; ctx.fill();
+    ctx.lineWidth = 5 * sc; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.fillRect(fx + 128 * sc, fy + 44 * sc, 14 * sc, 8 * sc);
+    ctx.fillRect(fx + 158 * sc, fy + 44 * sc, 14 * sc, 8 * sc);
+    ctx.fillRect(fx + 138 * sc, fy + 70 * sc, 24 * sc, 6 * sc);
+    [[196,150,14,"#FF2EA6"],[214,176,10,"#19E3FF"],[88,196,12,"#19E3FF"],[72,224,9,"#FF2EA6"],
+     [180,300,12,"#FF2EA6"],[104,330,10,"#E63A2E"],[196,368,9,"#19E3FF"],[92,402,11,"#FF2EA6"],
+     [228,238,8,"#E63A2E"],[150,228,10,"#FF2EA6"]].forEach(function(r){
+      ctx.fillStyle = r[3]; ctx.fillRect(fx + r[0] * sc, fy + r[1] * sc, r[2] * sc, r[2] * sc);
+    });
+  }
+  function drawBarcode(ctx, W, H, bg){
+    var seed = 0;
+    for (var i = 0; i < terms.code.length; i++) seed = (seed * 31 + terms.code.charCodeAt(i)) >>> 0;
+    var bx = 0, by = H * 0.968, bh = H * 0.032;
+    ctx.fillStyle = bg; ctx.fillRect(0, by, W, bh);
+    ctx.fillStyle = "#0B0B0B"; ctx.fillRect(0, by - 3, W, 3);
+    while (bx < W){
+      seed = (seed * 1103515245 + 12345) >>> 0;
+      var wbar = 2 + (seed % 9);
+      if (seed % 3 !== 0) ctx.fillRect(bx, by, wbar, bh);
+      bx += wbar + 3;
+    }
+  }
+  function slideCanvas(idx){
+    var W = 1080, H = 1350;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    var ACID = "#C8F31D", PAPER = "#F2EFE6", INK = "#0B0B0B";
+    var accentHex = accent === "electric" ? "#2B3BFF" : accent === "magenta" ? "#FF2EA6" : "#E63A2E";
+    var legsHex = accent === "electric" ? "#E63A2E" : accent === "magenta" ? INK : "#2B3BFF";
+    var accentName = accent === "electric" ? "ELECTRIC ACCENT" : accent === "magenta" ? "MAGENTA ACCENT" : "SIGNAL ACCENT";
+    var layoutName = layout === "acid" ? "FULL ACID LAYOUT" : layout === "ink" ? "INK TOP LAYOUT" : "SPLIT LAYOUT";
+    ctx.textBaseline = "top";
+    function eyebrow(left, right, color){
+      ctx.font = "700 33px 'Space Mono', monospace"; ctx.fillStyle = color;
+      ctx.textAlign = "left"; ctx.fillText(left.toUpperCase(), W * 0.06, H * 0.055);
+      ctx.textAlign = "right"; ctx.fillText(right.toUpperCase(), W * 0.94, H * 0.055);
+    }
+    function foot(left, right, color){
+      ctx.font = "700 28px 'Space Mono', monospace"; ctx.fillStyle = color;
+      ctx.textAlign = "left"; ctx.fillText(left.toUpperCase(), W * 0.06, H * 0.905);
+      ctx.textAlign = "right"; ctx.fillText(right.toUpperCase(), W * 0.94, H * 0.905);
+    }
+    if (idx === 0){
+      ctx.fillStyle = layout === "acid" ? ACID : PAPER; ctx.fillRect(0, 0, W, H);
+      if (layout !== "acid"){
+        ctx.fillStyle = layout === "ink" ? INK : ACID; ctx.fillRect(0, 0, W, H / 2);
+        ctx.fillStyle = INK; ctx.fillRect(0, H / 2 - 1, W, 3);
+      }
+      ctx.font = "389px Anton, Impact, sans-serif"; ctx.textAlign = "right"; ctx.lineWidth = 3;
+      ctx.strokeStyle = layout === "ink" ? "rgba(200,243,29,.45)" : "rgba(11,11,11,.30)";
+      ctx.strokeText(terms.padded, W * 0.97, H * 0.15);
+      eyebrow(terms.eyebrow, terms.mark, layout === "ink" ? PAPER : INK);
+      var word = pWord.textContent;
+      var wordPx = Math.min(227, (118 / Math.max(word.length, 1)) * 10.8);
+      ctx.font = wordPx + "px Anton, Impact, sans-serif";
+      ctx.fillStyle = layout === "ink" ? ACID : INK; ctx.textAlign = "center";
+      ctx.fillText(word, W / 2, H * 0.11);
+      drawFigure(ctx, (W - W * 0.58) / 2, H * 0.29, W * 0.58, accentHex, legsHex);
+      ctx.fillStyle = INK; ctx.textAlign = "left";
+      glyphState.forEach(function(g){
+        ctx.font = (g.size * 10.8) + "px Anton, Impact, sans-serif";
+        ctx.fillText(g.ch, W * g.x / 100, H * g.y / 100);
+      });
+      ctx.save(); ctx.translate(W * 0.045, H / 2); ctx.rotate(-Math.PI / 2);
+      ctx.font = "700 25px 'Space Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText((terms.code + " \u00B7 " + terms.topic).toUpperCase(), 0, 0); ctx.restore();
+      ctx.font = "700 27px 'Space Mono', monospace"; ctx.fillStyle = INK; ctx.textAlign = "left";
+      ctx.fillText(terms.footLines[0].toUpperCase(), W * 0.06, H * 0.855);
+      ctx.fillText(terms.footLines[1].toUpperCase(), W * 0.06, H * 0.89);
+      ctx.textAlign = "right";
+      ctx.fillText("PROCEDURAL BLENDER", W * 0.94, H * 0.855);
+      ctx.fillText("ORIGINAL STUDY", W * 0.94, H * 0.89);
+      drawBarcode(ctx, W, H, layout === "acid" ? ACID : PAPER);
+    } else if (idx === 1){
+      ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+      ctx.font = "367px Anton, Impact, sans-serif"; ctx.textAlign = "right"; ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(200,243,29,.4)"; ctx.strokeText(terms.padded, W * 0.98, H * 0.62);
+      eyebrow(terms.series, "02 / Idea", PAPER);
+      ctx.font = "167px Anton, Impact, sans-serif"; ctx.fillStyle = ACID; ctx.textAlign = "left";
+      wrapText(ctx, terms.hook, W * 0.06, H * 0.17, W * 0.86, 158);
+      ctx.font = "48px 'Space Grotesk', sans-serif"; ctx.fillStyle = PAPER;
+      wrapText(ctx, terms.topic + " \u2014 " + terms.footLines.join(", ").toLowerCase() + ". One concept, five slides, no filler.",
+               W * 0.06, H * 0.66, W * 0.74, 70);
+      foot(terms.code, "Swipe \u2192", PAPER);
+    } else if (idx === 2){
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+      drawFigure(ctx, W * 0.52, H * 0.14, W * 0.88, accentHex, legsHex);
+      eyebrow(terms.code, "03 / Detail", INK);
+      var rows = [["01","ACID FIELD","One flat field carries the whole post."],
+                  ["02",accentName,"One hot element, maximum. Nothing else shouts."],
+                  ["03","GLITCH \u22642%","Magenta + cyan pixels only. Dissolve, not decoration."]];
+      var y = H * 0.16;
+      rows.forEach(function(r){
+        ctx.fillStyle = INK; ctx.fillRect(W * 0.06, y, 64, 44);
+        ctx.font = "700 30px 'Space Mono', monospace"; ctx.fillStyle = ACID; ctx.textAlign = "left";
+        ctx.fillText(r[0], W * 0.06 + 12, y + 6);
+        ctx.font = "67px Anton, Impact, sans-serif"; ctx.fillStyle = INK;
+        wrapText(ctx, r[1], W * 0.06, y + 62, W * 0.56, 64);
+        ctx.font = "37px 'Space Grotesk', sans-serif"; ctx.fillStyle = "#3d3a31";
+        wrapText(ctx, r[2], W * 0.06, y + 140, W * 0.5, 52);
+        y += H * 0.245;
+      });
+      foot(terms.mark, "Swipe \u2192", INK);
+    } else if (idx === 3){
+      ctx.fillStyle = ACID; ctx.fillRect(0, 0, W, H);
+      eyebrow(terms.topic, "04 / Process", INK);
+      ctx.font = "140px Anton, Impact, sans-serif"; ctx.fillStyle = INK; ctx.textAlign = "left";
+      ctx.fillText("HOW IT", W * 0.06, H * 0.12);
+      ctx.fillText("WAS MADE", W * 0.06, H * 0.12 + 130);
+      var steps = [["01","BLOCKOUT","FIGURE + SEAM FIRST"],["02","FLAT FIELDS",layoutName],
+                   ["03","GLITCH PASS","PIXELS, NOT FILTERS"],["04","TYPE + FURNITURE","ANTON / MONO / BARCODE"]];
+      var sy = H * 0.40;
+      steps.forEach(function(st){
+        ctx.fillStyle = INK; ctx.fillRect(W * 0.06, sy, W * 0.88, 3);
+        ctx.font = "700 37px 'Space Mono', monospace"; ctx.textAlign = "left";
+        ctx.fillText(st[0], W * 0.06, sy + 34);
+        ctx.font = "69px Anton, Impact, sans-serif";
+        ctx.fillText(st[1], W * 0.17, sy + 24);
+        ctx.font = "700 29px 'Space Mono', monospace"; ctx.textAlign = "right";
+        wrapText(ctx, st[2], W * 0.94 - ctx.measureText(st[2]).width, sy + 40, W * 0.34, 38);
+        sy += H * 0.115;
+      });
+      foot("Procedural Blender", "Swipe \u2192", INK);
+    } else {
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+      eyebrow(terms.eyebrow, "05 / Credits", INK);
+      ctx.font = "281px Anton, Impact, sans-serif"; ctx.fillStyle = INK; ctx.textAlign = "left";
+      ctx.fillText(terms.mark.toUpperCase(), W * 0.06, H * 0.13);
+      ctx.font = "700 45px 'Space Mono', monospace";
+      var cw = ctx.measureText(terms.code).width + 64;
+      ctx.fillStyle = ACID; ctx.fillRect(W * 0.06, H * 0.40, cw, 84);
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(W * 0.06, H * 0.40, cw, 84);
+      ctx.fillStyle = INK; ctx.fillText(terms.code, W * 0.06 + 32, H * 0.40 + 18);
+      ctx.font = "46px 'Space Grotesk', sans-serif";
+      wrapText(ctx, terms.footer + ".", W * 0.06, H * 0.55, W * 0.84, 69);
+      ctx.font = "700 33px 'Space Mono', monospace";
+      wrapText(ctx, terms.tags, W * 0.06, H * 0.78, W * 0.88, 56);
+      drawBarcode(ctx, W, H, PAPER);
+    }
+    return cv;
+  }
+  function downloadSlide(idx, done){
+    slideCanvas(idx).toBlob(function(blob){
+      if (!blob){ if (done) done(false); return; }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = terms.code.toLowerCase() + "-0" + (idx + 1) + "-" + SLIDE_NAMES[idx].toLowerCase() + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      window.setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      if (done) done(true);
+    }, "image/png");
+  }
+  document.getElementById("download-btn").addEventListener("click", function(){
+    downloadSlide(currentSlide, function(ok){
+      posterStatus.textContent = ok
+        ? "Downloaded slide " + (currentSlide + 1) + " (" + SLIDE_NAMES[currentSlide] + ") at 1080\u00D71350."
+        : "Export failed in this browser.";
+    });
+  });
+  document.getElementById("download-all-btn").addEventListener("click", function(){
+    posterStatus.textContent = "Downloading all 5 slides\u2026";
+    var i = 0;
+    (function next(){
+      if (i > 4){ posterStatus.textContent = "Downloaded all 5 slides for " + terms.code + " (1080\u00D71350 each)."; return; }
+      downloadSlide(i, function(){ i++; window.setTimeout(next, 450); });
+    })();
+  });
+
+  renderGlyphs();
+  renderPoster();
+
+  /* ---- Copy caption ---- */
+  var captionStatus = document.getElementById("caption-status");
+  document.getElementById("copy-caption").addEventListener("click", function(){
+    copyText(instaText, function(ok){
+      captionStatus.textContent = ok ? "Instagram caption copied." : "Copy failed \u2014 select the caption text manually.";
+    });
+  });
+  document.getElementById("copy-threads").addEventListener("click", function(){
+    copyText(threadsText, function(ok){
+      captionStatus.textContent = ok ? "Threads caption copied." : "Copy failed \u2014 select the caption text manually.";
+    });
+  });
+})();
+</script>
+</body>
+</html>
